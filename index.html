@@ -234,12 +234,19 @@ button:focus {
 
 .optBtn {
   font-size: 16px;
-  padding: 8px 18px;
-  margin: 6px;
+  padding: 10px 20px;
+  margin: 0;
   border: 2px solid var(--primary-color);
   background: var(--white);
   border-radius: 8px;
   box-shadow: 0 5px #aaa;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+  box-sizing: border-box;
 }
 
 .optBtn.selected {
@@ -750,7 +757,14 @@ button:focus {
 
 
 .options-container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   margin-bottom: 60px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .navContainer {
