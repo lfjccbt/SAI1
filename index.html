@@ -4205,7 +4205,7 @@ async function loadAnswerKey() {
                 }
             });
             if (isNumerical) {
-               if (answer !== '' && !/^[A-Za-z0-9+\-.\/\s²³]+$/.test(answer)) {
+                if (answer !== '' && !/^[A-Za-z0-9+\-.\/\s²³]+$/.test(answer)) {
                     throw new Error(`Invalid numerical answer at Q${qNum}: "${answer}"`);
             } else {
                 if (!['A','B','C','D',''].includes(answer))
@@ -4270,7 +4270,7 @@ function parseAnswerKeyFile(text) {
             for (const ch of line) answers.push(ch);
         }
         // Numerical line
-       else if (/^[A-Za-z0-9+\-.\/\s²³]+$/.test(line) && !/^[A-D]+$/.test(line)) {
+        else if (/^[A-Za-z0-9+\-.\/\s²³]+$/.test(line) && !/^[A-D]+$/.test(line)) {
     answers.push(line);
 }
         // Invalid
@@ -5614,7 +5614,6 @@ function handleKeypadButton(button, questionIndex) {
     }
     input.focus();
 }
-
 function toggleKeypadMode(questionIndex) {
     const grid = document.getElementById('keypadGrid');
     if (!grid) return;
@@ -5622,6 +5621,7 @@ function toggleKeypadMode(questionIndex) {
     const inLetterMode = grid.dataset.mode === 'letters';
 
     if (!inLetterMode) {
+        // Switch to LETTERS
         grid.dataset.mode = 'letters';
         const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
         let html = '';
@@ -5636,6 +5636,7 @@ function toggleKeypadMode(questionIndex) {
         html += `<button class="num-key-btn submit-num-btn" onclick="handleKeypadButton('✓', ${questionIndex})" tabindex="0">✓</button>`;
         grid.innerHTML = html;
     } else {
+        // Switch back to DIGITS
         grid.dataset.mode = 'digits';
         grid.innerHTML =
             `<button class="num-key-btn" onclick="handleKeypadButton('1', ${questionIndex})" tabindex="0">1</button>` +
@@ -5826,7 +5827,7 @@ function prepareExamData() {
   
   let optionsHTML = '';
   
- if (questionType === 'fill-blank') {
+  if (questionType === 'fill-blank') {
     optionsHTML = `
       <div class="fill-blank-container" style="${shouldBlur ? 'filter: blur(25px); pointer-events: none; opacity: 0.05;' : ''}">
         <div style="margin: 20px 0; font-weight: bold; color: #4B0082; font-size: 18px;">
