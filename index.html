@@ -978,7 +978,7 @@ button:focus {
 
 .numerical-keypad {
   margin: 10px auto;
-  max-width:175px;
+  max-width: 220px;
 }
 
 .keypad-grid {
@@ -993,7 +993,7 @@ button:focus {
 }
 
 .num-key-btn {
-  width: 45px;
+  width: 100%;
   height: 45px;
   font-size: 18px;
   font-weight: bold;
@@ -1004,6 +1004,7 @@ button:focus {
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: 0 2px 0 rgba(75, 0, 130, 0.2);
+  padding: 0;
 }
 
 .num-key-btn:hover {
@@ -1020,7 +1021,17 @@ button:focus {
 .num-key-btn:focus {
   outline: 2px solid #4B0082 !important;
   outline-offset: 1px;
-  box-shadow: 0 0 0 2px rgba(75, 0, 130, 0.2) !important;
+}
+
+.mode-toggle-btn {
+  background: linear-gradient(145deg, #dcd6f7, #b8a8e0);
+  color: #3a0066;
+  font-size: 14px;
+}
+
+.space-key-btn {
+  background: linear-gradient(145deg, #e6e6fa, #d0c8e6);
+  font-size: 13px;
 }
 
 .special-btn {
@@ -4194,7 +4205,7 @@ async function loadAnswerKey() {
                 }
             });
             if (isNumerical) {
-                if (answer !== '' && !/^-?\d+(\.\d+)?$/.test(answer))
+               if (answer !== '' && !/^[A-Za-z0-9+\-.\/\s²³]+$/.test(answer)) {
                     throw new Error(`Invalid numerical answer at Q${qNum}: "${answer}"`);
             } else {
                 if (!['A','B','C','D',''].includes(answer))
@@ -4259,9 +4270,9 @@ function parseAnswerKeyFile(text) {
             for (const ch of line) answers.push(ch);
         }
         // Numerical line
-        else if (/^-?\d+(\.\d+)?$/.test(line)) {
-            answers.push(line);
-        }
+       else if (/^[A-Za-z0-9+\-.\/\s²³]+$/.test(line) && !/^[A-D]+$/.test(line)) {
+    answers.push(line);
+}
         // Invalid
         else {
             throw new Error(
@@ -5604,6 +5615,46 @@ function handleKeypadButton(button, questionIndex) {
     input.focus();
 }
 
+function toggleKeypadMode(questionIndex) {
+    const grid = document.getElementById('keypadGrid');
+    if (!grid) return;
+
+    const inLetterMode = grid.dataset.mode === 'letters';
+
+    if (!inLetterMode) {
+        grid.dataset.mode = 'letters';
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        let html = '';
+        for (let i = 0; i < letters.length; i += 3) {
+            html += `<button class="num-key-btn" onclick="handleKeypadButton('${letters[i]}', ${questionIndex})" tabindex="0">${letters[i]}</button>`;
+            if (letters[i + 1]) html += `<button class="num-key-btn" onclick="handleKeypadButton('${letters[i + 1]}', ${questionIndex})" tabindex="0">${letters[i + 1]}</button>`;
+            if (letters[i + 2]) html += `<button class="num-key-btn" onclick="handleKeypadButton('${letters[i + 2]}', ${questionIndex})" tabindex="0">${letters[i + 2]}</button>`;
+        }
+        html += `<button class="num-key-btn mode-toggle-btn" onclick="toggleKeypadMode(${questionIndex})" tabindex="0">123</button>`;
+        html += `<button class="num-key-btn space-key-btn" onclick="handleKeypadButton(' ', ${questionIndex})" tabindex="0">Space</button>`;
+        html += `<button class="num-key-btn clear-btn" onclick="handleKeypadButton('C', ${questionIndex})" tabindex="0">C</button>`;
+        html += `<button class="num-key-btn submit-num-btn" onclick="handleKeypadButton('✓', ${questionIndex})" tabindex="0">✓</button>`;
+        grid.innerHTML = html;
+    } else {
+        grid.dataset.mode = 'digits';
+        grid.innerHTML =
+            `<button class="num-key-btn" onclick="handleKeypadButton('1', ${questionIndex})" tabindex="0">1</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('2', ${questionIndex})" tabindex="0">2</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('3', ${questionIndex})" tabindex="0">3</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('4', ${questionIndex})" tabindex="0">4</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('5', ${questionIndex})" tabindex="0">5</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('6', ${questionIndex})" tabindex="0">6</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('7', ${questionIndex})" tabindex="0">7</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('8', ${questionIndex})" tabindex="0">8</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('9', ${questionIndex})" tabindex="0">9</button>` +
+            `<button class="num-key-btn mode-toggle-btn" onclick="toggleKeypadMode(${questionIndex})" tabindex="0">ABC</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('0', ${questionIndex})" tabindex="0">0</button>` +
+            `<button class="num-key-btn" onclick="handleKeypadButton('.', ${questionIndex})" tabindex="0">.</button>` +
+            `<button class="num-key-btn space-key-btn" onclick="handleKeypadButton(' ', ${questionIndex})" tabindex="0">Space</button>` +
+            `<button class="num-key-btn clear-btn" onclick="handleKeypadButton('C', ${questionIndex})" tabindex="0">C</button>` +
+            `<button class="num-key-btn submit-num-btn" onclick="handleKeypadButton('✓', ${questionIndex})" tabindex="0">✓</button>`;
+    }
+}
 function submitNumericalAnswer(questionIndex) {
     const input = document.getElementById('fillBlankInput');
     if (!input) return;
@@ -5775,24 +5826,25 @@ function prepareExamData() {
   
   let optionsHTML = '';
   
-  if (questionType === 'fill-blank') {
+ if (questionType === 'fill-blank') {
     optionsHTML = `
       <div class="fill-blank-container" style="${shouldBlur ? 'filter: blur(25px); pointer-events: none; opacity: 0.05;' : ''}">
         <div style="margin: 20px 0; font-weight: bold; color: #4B0082; font-size: 18px;">
           Enter answer:
         </div>
         <div style="display: flex; justify-content: center; align-items: center; gap: 15px; margin: 25px 0;">
-          <input type="text" 
-                 id="fillBlankInput" 
+          <input type="text"
+                 id="fillBlankInput"
                  class="fill-blank-input"
                  placeholder="Enter answer"
                  value="${progress.answers[idx] || ''}"
-                 style="padding: 12px 18px; font-size: 22px; border: 2px solid #4B0082; border-radius: 8px; width: 200px; text-align: center; outline: none; font-weight: bold;"
+                 style="padding: 12px 18px; font-size: 22px; border: 2px solid #4B0082; border-radius: 8px; width: 220px; text-align: center; outline: none; font-weight: bold;"
                  oninput="handleNumericalInput(this, ${idx})"
                  onkeypress="handleNumericalKeyPress(event, ${idx})"
                  tabindex="0"
+                 autocomplete="off"
                  ${shouldBlur ? 'disabled' : ''}>
-          <button class="submit-fill-blank-btn" 
+          <button class="submit-fill-blank-btn"
                   onclick="submitNumericalAnswer(${idx})"
                   tabindex="0"
                   style="padding: 12px 24px; background: linear-gradient(145deg, #32CD32, #228B22); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;"
@@ -5800,20 +5852,29 @@ function prepareExamData() {
             Submit
           </button>
         </div>
-        
+
         <div class="numerical-keypad" style="${shouldBlur ? 'filter: blur(25px); pointer-events: none; opacity: 0.05;' : ''}">
-          <div class="keypad-grid">
-            ${[1,2,3,4,5,6,7,8,9].map(num => `
-              <button class="num-key-btn" onclick="handleKeypadButton('${num}', ${idx})" tabindex="0">${num}</button>
-            `).join('')}
-            <button class="num-key-btn special-btn" onclick="handleKeypadButton('0', ${idx})" tabindex="0">0</button>
-            <button class="num-key-btn special-btn clear-btn" onclick="handleKeypadButton('C', ${idx})" tabindex="0">C</button>
-            <button class="num-key-btn special-btn submit-num-btn" onclick="handleKeypadButton('✓', ${idx})" tabindex="0">✓</button>
+          <div class="keypad-grid" id="keypadGrid" data-mode="digits">
+            <button class="num-key-btn" onclick="handleKeypadButton('1', ${idx})" tabindex="0">1</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('2', ${idx})" tabindex="0">2</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('3', ${idx})" tabindex="0">3</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('4', ${idx})" tabindex="0">4</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('5', ${idx})" tabindex="0">5</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('6', ${idx})" tabindex="0">6</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('7', ${idx})" tabindex="0">7</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('8', ${idx})" tabindex="0">8</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('9', ${idx})" tabindex="0">9</button>
+            <button class="num-key-btn mode-toggle-btn" id="modeToggle-${idx}" onclick="toggleKeypadMode(${idx})" tabindex="0">ABC</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('0', ${idx})" tabindex="0">0</button>
+            <button class="num-key-btn" onclick="handleKeypadButton('.', ${idx})" tabindex="0">.</button>
+            <button class="num-key-btn space-key-btn" onclick="handleKeypadButton(' ', ${idx})" tabindex="0">Space</button>
+            <button class="num-key-btn clear-btn" onclick="handleKeypadButton('C', ${idx})" tabindex="0">C</button>
+            <button class="num-key-btn submit-num-btn" onclick="handleKeypadButton('✓', ${idx})" tabindex="0">✓</button>
           </div>
         </div>
       </div>
     `;
-   } else {
+} else {
     const typed = questionBank[originalIndex];
     const opts = (typed && typed.options && typed.options.length === 4)
         ? typed.options
