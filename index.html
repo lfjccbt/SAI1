@@ -4248,7 +4248,7 @@ function parseAnswerKeyFile(text) {
     const answers = [];
     const lines = text.trim().split('\n').map(l => l.trim()).filter(Boolean);
 
-    // Find index of the last MCQ line
+    // Find index of the LAST MCQ line (so it can be shorter than 5)
     let lastMcqIdx = -1;
     for (let i = 0; i < lines.length; i++) {
         if (/^[A-D]+$/.test(lines[i])) lastMcqIdx = i;
@@ -4269,15 +4269,14 @@ function parseAnswerKeyFile(text) {
             }
             for (const ch of line) answers.push(ch);
         }
-        // Numerical line
+        // Numerical / alphanumeric answer
         else if (/^[A-Za-z0-9+\-.\/\s²³]+$/.test(line) && !/^[A-D]+$/.test(line)) {
-    answers.push(line);
-}
-        // Invalid
+            answers.push(line);
+        }
         else {
             throw new Error(
                 `Invalid line #${i + 1}: "${line}". ` +
-                `Use A/B/C/D letters (no spaces) or a single number per line.`
+                `Use A/B/C/D letters (no spaces) or a single alphanumeric answer per line.`
             );
         }
     }
