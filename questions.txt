@@ -1,6 +1,6 @@
 ID: 1
 Q: What is the SI unit of charge?
-A) Ampere
+A) Ampere  Ampere  Ampere  Ampere
 B) Coulomb
 C) Volt
 D) Ohm
@@ -14,7 +14,7 @@ D) D
 
 ID: 3
 Q: The value of g is
-A) Resistor
+A) Resistor  Ampere  Ampere  Ampere  Ampere  Ampere
 B) Capacitor
 C) Inductor
 D) Diode
