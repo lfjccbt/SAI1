@@ -1,19 +1,16 @@
-ID: 1
-Q: What is the SI unit of charge?
+Q1: What is the SI unit of charge?
 A) Ampere  Ampere  Ampere  Ampere
 B) Coulomb
 C) Volt
 D) Ohm
 
-ID: 2
-Q: The value of g is ___ m/s².
+Q2: The value of g is ___ m/s².
 A) R
 B) C
 C) I
 D) D
 
-ID: 3
-Q: The value of g is
+Q3: The value of g is
 A) Resistor  Ampere  Ampere  Ampere  Ampere  Ampere
 B) Capacitor
 C) Inductor
