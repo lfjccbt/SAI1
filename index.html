@@ -240,7 +240,9 @@ button:focus {
   background: var(--white);
   border-radius: 8px;
   box-shadow: 0 5px #aaa;
-  width: 100%;
+  width: auto;                  /* ← change: not full width */
+  max-width: 100%;
+  display: inline-block;
   text-align: left;
   white-space: normal;
   word-wrap: break-word;
@@ -248,7 +250,6 @@ button:focus {
   line-height: 1.4;
   box-sizing: border-box;
 }
-
 .optBtn.selected {
   background: var(--success);
   color: var(--white);
@@ -759,7 +760,7 @@ button:focus {
 .options-container {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: flex-start;      /* ← change: shrink each button to its text */
   gap: 10px;
   margin-bottom: 60px;
   max-width: 900px;
@@ -2056,6 +2057,19 @@ body.anti-sleep-active {
     }
 }
 html { transition: background 0.3s ease; }  
+.question-image-container .question-text {
+  color: #4B0082 !important;
+  font-weight: 600;
+  background: transparent !important;
+  padding: 5px 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.optBtn .opt-letter {
+  color: #DC143C;
+  font-weight: 700;
+  margin-right: 4px;
+}   
 </style>
 </head>
 
@@ -5804,14 +5818,14 @@ function prepareExamData() {
 
     optionsHTML = `
       <div class="options-container" style="${shouldBlur ? 'filter: blur(35px); pointer-events: none; opacity: 0.01;' : ''}">
-        ${opts.map(o => `
-          <button class="optBtn ${progress.answers[idx] === o.letter ? 'selected' : ''}"
-                  data-opt="${o.letter}"
-                  tabindex="0"
-                  ${shouldBlur ? 'disabled' : ''}>
-            ${o.letter}) ${escapeHtml(o.text)}
-          </button>
-        `).join('')}
+       ${opts.map(o => `
+  <button class="optBtn ${progress.answers[idx] === o.letter ? 'selected' : ''}"
+          data-opt="${o.letter}"
+          tabindex="0"
+          ${shouldBlur ? 'disabled' : ''}>
+    <span class="opt-letter">${o.letter})</span> ${escapeHtml(o.text)}
+  </button>
+`).join('')}
       </div>
     `;
   }
