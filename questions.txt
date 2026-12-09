@@ -7,7 +7,10 @@ D) Ohm
 
 ID: 2
 Q: The value of g is ___ m/s².
-TYPE: NUM
+A) R
+B) C
+C) I
+D) D
 
 ID: 3
 Q: The value of g is
