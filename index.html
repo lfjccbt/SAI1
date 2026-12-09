@@ -240,9 +240,9 @@ button:focus {
   background: var(--white);
   border-radius: 8px;
   box-shadow: 0 5px #aaa;
-  width: auto;                  /* ← change: not full width */
+  width: auto;
   max-width: 100%;
-  display: inline-block;
+  flex: 0 1 auto;             /* don't grow, shrink if needed, size to content */
   text-align: left;
   white-space: normal;
   word-wrap: break-word;
@@ -759,13 +759,16 @@ button:focus {
 
 .options-container {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;      /* ← change: shrink each button to its text */
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 10px;
   margin-bottom: 60px;
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
+  padding-left: 20px;
 }
 
 .navContainer {
