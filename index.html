@@ -240,9 +240,8 @@ button:focus {
   background: var(--white);
   border-radius: 8px;
   box-shadow: 0 5px #aaa;
-  width: auto;
-  max-width: 100%;
-  flex: 0 1 auto;             /* don't grow, shrink if needed, size to content */
+  flex: 0 0 calc(50% - 5px);       /* exactly half the row, minus the gap */
+  max-width: calc(50% - 5px);
   text-align: left;
   white-space: normal;
   word-wrap: break-word;
@@ -769,6 +768,7 @@ button:focus {
   margin-left: auto;
   margin-right: auto;
   padding-left: 20px;
+  /* only 2 items can fit per row because each is 50% wide */
 }
 
 .navContainer {
