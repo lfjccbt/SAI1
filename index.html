@@ -4236,41 +4236,36 @@ async function loadAnswerKey() {
 function parseAnswerKeyFile(text) {
     const answers = [];
     const lines = text.trim().split('\n').map(l => l.trim()).filter(Boolean);
-    console.log(`📝 Found ${lines.length} non-empty lines in answer key file`);
 
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         const isLastLine = (i === lines.length - 1);
 
-        // Case 1: line of A/B/C/D letters (5 per line, last line may be shorter)
+        // MCQ line: A/B/C/D letters, no spaces
         if (/^[A-D]+$/.test(line)) {
-            const okLength = isLastLine
-                ? (line.length >= 1 && line.length <= 5)
-                : (line.length === 5);
-            if (!okLength) {
+            const ok = isLastLine ? (line.length >= 1) : (line.length === 5);
+            if (!ok) {
                 throw new Error(
-                    `MCQ line #${i + 1} "${line}" has ${line.length} answers. ` +
+                    `MCQ line #${i + 1} "${line}" has ${line.length} letters. ` +
                     `Expected 5 per line (last line may be shorter).`
                 );
             }
             for (const ch of line) answers.push(ch);
-            console.log(`📝 MCQ line #${i + 1} "${line}" → ${line.length} answers`);
         }
-        // Case 2: single number → one numerical answer (one per line)
+        // Numerical line: one number
         else if (/^-?\d+(\.\d+)?$/.test(line)) {
             answers.push(line);
-            console.log(`📝 Numerical line #${i + 1} "${line}" → 1 answer`);
         }
-        // Anything else → clear error
+        // Invalid
         else {
             throw new Error(
-                `Invalid line #${i + 1} in answer-key.txt: "${line}". ` +
-                `MCQ must be A/B/C/D letters (5 per line, no spaces). Numerical one number per line.`
+                `Invalid line #${i + 1}: "${line}". ` +
+                `Use A/B/C/D letters (no spaces) or a single number per line.`
             );
         }
     }
 
-    console.log(`✅ Total answers parsed: ${answers.length}`);
+    console.log(`✅ Parsed ${answers.length} answers`);
     return answers;
 }
 function parseQuestionsFile(text) {
