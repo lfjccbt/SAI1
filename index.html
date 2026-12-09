@@ -4203,35 +4203,42 @@ async function loadAnswerKey() {
 }
 
 function parseAnswerKeyFile(text) {
-    const lines = text.trim().split('\n');
     const answers = [];
-    
-    console.log(`📝 Found ${lines.length} lines in answer key file`);
-    
-    for (let line of lines) {
-        line = line.trim();
-        if (!line) continue;
-        
-        if (/^[A-D]+$/i.test(line)) {
-            for (let i = 0; i < line.length; i++) {
-                answers.push(line[i].toUpperCase());
+    const lines = text.trim().split('\n').map(l => l.trim()).filter(Boolean);
+    console.log(`📝 Found ${lines.length} non-empty lines in answer key file`);
+
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const isLastLine = (i === lines.length - 1);
+
+        // Case 1: line of A/B/C/D letters (5 per line, last line may be shorter)
+        if (/^[A-D]+$/.test(line)) {
+            const okLength = isLastLine
+                ? (line.length >= 1 && line.length <= 5)
+                : (line.length === 5);
+            if (!okLength) {
+                throw new Error(
+                    `MCQ line #${i + 1} "${line}" has ${line.length} answers. ` +
+                    `Expected 5 per line (last line may be shorter).`
+                );
             }
-            console.log(`📝 Letters "${line}" → ${line.length} answers`);
+            for (const ch of line) answers.push(ch);
+            console.log(`📝 MCQ line #${i + 1} "${line}" → ${line.length} answers`);
         }
-        else if (/^[0-9]+$/.test(line)) {
+        // Case 2: single number → one numerical answer (one per line)
+        else if (/^-?\d+(\.\d+)?$/.test(line)) {
             answers.push(line);
-            console.log(`📝 Numerical "${line}" → 1 answer`);
+            console.log(`📝 Numerical line #${i + 1} "${line}" → 1 answer`);
         }
+        // Anything else → clear error
         else {
-            for (let i = 0; i < line.length; i++) {
-                if (line[i].match(/[A-D]/i)) {
-                    answers.push(line[i].toUpperCase());
-                }
-            }
-            console.log(`📝 Mixed "${line}" → parsed as letters`);
+            throw new Error(
+                `Invalid line #${i + 1} in answer-key.txt: "${line}". ` +
+                `MCQ must be A/B/C/D letters (5 per line, no spaces). Numerical one number per line.`
+            );
         }
     }
-    
+
     console.log(`✅ Total answers parsed: ${answers.length}`);
     return answers;
 }
