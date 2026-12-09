@@ -4237,22 +4237,28 @@ function parseAnswerKeyFile(text) {
     const answers = [];
     const lines = text.trim().split('\n').map(l => l.trim()).filter(Boolean);
 
+    // Find index of the last MCQ line
+    let lastMcqIdx = -1;
+    for (let i = 0; i < lines.length; i++) {
+        if (/^[A-D]+$/.test(lines[i])) lastMcqIdx = i;
+    }
+
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        const isLastLine = (i === lines.length - 1);
 
-        // MCQ line: A/B/C/D letters, no spaces
+        // MCQ line
         if (/^[A-D]+$/.test(line)) {
-            const ok = isLastLine ? (line.length >= 1) : (line.length === 5);
+            const isLastMcq = (i === lastMcqIdx);
+            const ok = isLastMcq ? (line.length >= 1) : (line.length === 5);
             if (!ok) {
                 throw new Error(
                     `MCQ line #${i + 1} "${line}" has ${line.length} letters. ` +
-                    `Expected 5 per line (last line may be shorter).`
+                    `Expected 5 per line (last MCQ line may be shorter).`
                 );
             }
             for (const ch of line) answers.push(ch);
         }
-        // Numerical line: one number
+        // Numerical line
         else if (/^-?\d+(\.\d+)?$/.test(line)) {
             answers.push(line);
         }
