@@ -4275,24 +4275,28 @@ function parseAnswerKeyFile(text) {
 }
 function parseQuestionsFile(text) {
     const bank = {};
-    const blocks = text.split(/\n\s*\n/);   // blank line separates questions
+    const blocks = text.split(/\n\s*\n/);
 
     for (const block of blocks) {
         const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
         if (!lines.length) continue;
 
-        let id = null;
-        let questionText = '';
-        let options = [];
+        let id = null, questionText = '', options = [];
 
         for (const line of lines) {
             let m;
-            if ((m = line.match(/^ID\s*:\s*(\d+)/i))) {
+            // Q1: text   (also Q1) / Q1.)
+            if ((m = line.match(/^Q\s*(\d+)\s*[:.\)]\s*(.*)$/i))) {
                 id = parseInt(m[1]);
-            } else if ((m = line.match(/^Q\s*:\s*(.*)/i))) {
-                questionText = m[1].trim();
-            } else if ((m = line.match(/^([A-D])\s*[\).]\s*(.*)/i))) {
-                options.push({ letter: m[1].toUpperCase(), text: m[2].trim() });
+                questionText = (m[2] || '').trim();
+            }
+            // A) text / A. text / A)text
+            else if ((m = line.match(/^([A-D])\s*[\).]\s*(.*)$/i))) {
+                options.push({ letter: m[1].toUpperCase(), text: (m[2] || '').trim() });
+            }
+            // legacy ID: lines ignored (harmless if any old file still has them)
+            else if (/^ID\s*:/i.test(line)) {
+                // ignore
             }
         }
 
