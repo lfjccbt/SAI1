@@ -1,0 +1,17 @@
+ID: 1
+Q: What is the SI unit of charge?
+A) Ampere
+B) Coulomb
+C) Volt
+D) Ohm
+
+ID: 2
+Q: The value of g is ___ m/s².
+TYPE: NUM
+
+ID: 3
+Q: The value of g is
+A) Resistor
+B) Capacitor
+C) Inductor
+D) Diode
