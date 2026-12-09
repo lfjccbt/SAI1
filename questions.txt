@@ -11,7 +11,4 @@ C) I
 D) D
 
 Q3: The value of g is
-A) Resistor  Ampere  Ampere  Ampere  Ampere  Ampere
-B) Capacitor
-C) Inductor
-D) Diode
+
