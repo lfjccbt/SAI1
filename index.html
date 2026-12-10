@@ -5620,21 +5620,25 @@ function toggleKeypadMode(questionIndex) {
 
     const inLetterMode = grid.dataset.mode === 'letters';
 
-    if (!inLetterMode) {
-        grid.dataset.mode = 'letters';
-        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-        let html = '';
-        for (let i = 0; i < letters.length; i += 3) {
-            html += `<button class="num-key-btn" onclick="handleKeypadButton('${letters[i]}', ${questionIndex})" tabindex="0">${letters[i]}</button>`;
-            if (letters[i + 1]) html += `<button class="num-key-btn" onclick="handleKeypadButton('${letters[i + 1]}', ${questionIndex})" tabindex="0">${letters[i + 1]}</button>`;
-            if (letters[i + 2]) html += `<button class="num-key-btn" onclick="handleKeypadButton('${letters[i + 2]}', ${questionIndex})" tabindex="0">${letters[i + 2]}</button>`;
+   if (!inLetterMode) {
+    grid.dataset.mode = 'letters';
+    const rows = [
+        'QWERTYUIOP',
+        'ASDFGHJKL',
+        'ZXCVBNM'
+    ];
+    let html = '';
+    for (const row of rows) {
+        for (const ch of row) {
+            html += `<button class="num-key-btn" onclick="handleKeypadButton('${ch}', ${questionIndex})" tabindex="0">${ch}</button>`;
         }
-        html += `<button class="num-key-btn mode-toggle-btn" onclick="toggleKeypadMode(${questionIndex})" tabindex="0">123</button>`;
-        html += `<button class="num-key-btn space-key-btn" onclick="handleKeypadButton(' ', ${questionIndex})" tabindex="0">Space</button>`;
-        html += `<button class="num-key-btn clear-btn" onclick="handleKeypadButton('C', ${questionIndex})" tabindex="0">C</button>`;
-        html += `<button class="num-key-btn submit-num-btn" onclick="handleKeypadButton('✓', ${questionIndex})" tabindex="0">✓</button>`;
-        grid.innerHTML = html;
-    } else {
+    }
+    html += `<button class="num-key-btn mode-toggle-btn" onclick="toggleKeypadMode(${questionIndex})" tabindex="0">123</button>`;
+    html += `<button class="num-key-btn space-key-btn" onclick="handleKeypadButton(' ', ${questionIndex})" tabindex="0">Space</button>`;
+    html += `<button class="num-key-btn clear-btn" onclick="handleKeypadButton('C', ${questionIndex})" tabindex="0">C</button>`;
+    html += `<button class="num-key-btn submit-num-btn" onclick="handleKeypadButton('✓', ${questionIndex})" tabindex="0">✓</button>`;
+    grid.innerHTML = html;
+}else {
         grid.dataset.mode = 'digits';
         grid.innerHTML =
             `<button class="num-key-btn" onclick="handleKeypadButton('1', ${questionIndex})" tabindex="0">1</button>` +
