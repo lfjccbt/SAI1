@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>LFJC Online Exam</title>
@@ -4293,34 +4301,35 @@ function parseQuestionsFile(text) {
         const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
         if (!lines.length) continue;
 
-        let id = null, questionText = '', options = [];
+        let id = null;
+        let questionLines = [];
+        let options = [];
 
         for (const line of lines) {
             let m;
-            // Q1: text   (also Q1) / Q1.)
             if ((m = line.match(/^Q\s*(\d+)\s*[:.\)]\s*(.*)$/i))) {
                 id = parseInt(m[1]);
-                questionText = (m[2] || '').trim();
+                if (m[2]) questionLines.push(m[2]);
             }
-            // A) text / A. text / A)text
             else if ((m = line.match(/^([A-D])\s*[\).]\s*(.*)$/i))) {
                 options.push({ letter: m[1].toUpperCase(), text: (m[2] || '').trim() });
             }
-            // legacy ID: lines ignored (harmless if any old file still has them)
             else if (/^ID\s*:/i.test(line)) {
                 // ignore
+            }
+            else if (id !== null) {
+                questionLines.push(line);
             }
         }
 
         if (id !== null) {
-            bank[id] = { text: questionText, options };
+            bank[id] = { text: questionLines.join('\n'), options };
         }
     }
 
     console.log(`✅ Parsed ${Object.keys(bank).length} typed questions`);
     return bank;
 }
-
 // =============================================
 // LAZY LOADING SYSTEM - ADDED ONLY HERE
 // =============================================
@@ -4389,7 +4398,7 @@ function renderQuestionImage(questionNumber) {
         return `
             <div class="question-image-container" style="min-height:200px; align-items:flex-start; justify-content:flex-start; padding:25px;">
                 <p class="question-text" style="font-size:20px; line-height:1.6; white-space:pre-wrap; text-align:left; margin:0; width:100%;">
-                    ${escapeHtml(typed.text)}
+                    ${typed.text}
                 </p>
             </div>
         `;
@@ -5898,7 +5907,7 @@ function prepareExamData() {
           data-opt="${o.letter}"
           tabindex="0"
           ${shouldBlur ? 'disabled' : ''}>
-    <span class="opt-letter">${o.letter})</span> ${escapeHtml(o.text)}
+    <span class="opt-letter">${o.letter})</span> ${o.text}
   </button>
 `).join('')}
       </div>
@@ -5967,7 +5976,9 @@ function prepareExamData() {
   containerHTML += `</div>`;
 
   container.innerHTML = containerHTML;
-  
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([container]).catch(() => {});
+}
   updateQuestionInfo();
   
   if (questionType !== 'fill-blank' && !shouldBlur) {
