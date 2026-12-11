@@ -1,14 +1,7 @@
-Q1: What is the SI unit of charge?
-A) Ampere  Ampere  Ampere  Ampere
-B) Coulomb
-C) Volt
-D) Ohm
+<img src="https://raw.githubusercontent.com/lfjccbt/SAI1/main/questions/q1_img1.png">Q1:DHDHCJ
+A).1
+B).2
+C).3
+D).4
 
-Q2: The value of g is ___ m/s².
-A) R
-B) C
-C) I
-D) D
-
-Q3: The value of g is
-
+Q2:SGDFH
