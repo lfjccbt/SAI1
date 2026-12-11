@@ -1,15 +1,1 @@
-Q1:FDHGGFVHJBJKN
-A).FSGFDGHC
-B).GDHGV
-C).GDHFJGV
-D).XHGCV 
-
-Q2:KDFGB
-<img src="https://raw.githubusercontent.com/lfjccbt/SAI1/main/questions/q3_img1.png">
-A).FSGDFHFV
-B).2
-C).3
-D).4
-
-Q3:DHGFHG
-\( \int_0^{\infty}\!\sin x\,\mathrm{d}x \)
+Q1:CHGVJHBJKN
