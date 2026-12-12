@@ -1,2 +1,9 @@
-Q1:SGSDTET
-<img src="https://raw.githubusercontent.com/lfjccbt/SAI1/main/questions/q2_img1.png">
+Q1:JGBKJSTGN
+A).SWEWE
+B).SWWE
+C).SGTG
+D).11
+
+Q2:DGRGH
+\( \int_0^{\infty}\sin xdx \)
+<img src="https://raw.githubusercontent.com/lfjccbt/SAI1/main/questions/q3_img1.jpg">
