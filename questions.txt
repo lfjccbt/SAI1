@@ -1,8 +1,8 @@
-Q1:GDFHGFHJGJ,BN
-A).VZXGCHGNVNV J
-B).XBCNVNV MB ,M 
-C).BXB
-D).GDHGJ
+Q1:HDHGCFHJMVBMJB
+A).HCHCHC
+B).CHGVCVV
+C).XGCHGH
+D).DHGCJHVHB
 
-Q2:DHFJHK
+Q2:GHGFJJ
 <img src="https://raw.githubusercontent.com/lfjccbt/SAI1/main/questions/q3_img1.png">
