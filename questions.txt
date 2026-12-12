@@ -1,9 +1,8 @@
-Q1:JGBKJSTGN
-A).SWEWE
-B).SWWE
-C).SGTG
-D).11
+Q1:SGTETGNENG
+A).SFDWSF
+B).SFGDSGF
+C)AFSDGSDGDFHFDHFGJGFKJYHJKHJJKLJKL;
+D).SDGSDFGDFGHRHRFGH
 
-Q2:DGRGH
-\( \int_0^{\infty}\sin xdx \)
+Q2:SDFSDTGT
 <img src="https://raw.githubusercontent.com/lfjccbt/SAI1/main/questions/q3_img1.jpg">
