@@ -1,13 +1,7 @@
-Q1:FSXGHCHV
-A).XHCGHV
-B).GDHGFCH
-C).XHCHC
-D).FZGFFCHC
+Q1:NCVNVMNB M,N 
+A).GXGFCHGV
+B).JDHFKSHDFKSDNFLSDNFF
+C).AFSDFSF
+D).ASFASFAF
 
-Q2:FJHVJHJB
-A).FFXGHCHGVFHGCHGFJHGFJHGBHJKNKLN;LML;,';,';,
-B).GXGHGCVJB,MN,MN,NKBKJJNN
-C).HCH
-D)FHVJHV
-
-Q3:\( \int_0^{\infty}\!\sin x\,\mathrm{d}x= \)<img src="https://raw.githubusercontent.com/lfjccbt/SAI1/main/questions/q4_img1.jpg">
+Q2:<img src="https://media.githubusercontent.com/media/lfjccbt/SAI1/main/questions/q3_img1.png">
